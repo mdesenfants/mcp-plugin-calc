@@ -4,13 +4,17 @@
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/mdesenfants/mcp-plugin-calc)
 
-## MCP Tools
+## Why It Exists (LLM Guardrail)
 
-- `calc_eval` — Safe expression evaluator (`+ - * / ^ %`, trig, logs, constants)
-- `calc_convert` — Length, mass, volume, temperature, speed, pressure, and data units
-- `calc_scale` — Recipe/ratio scaler with imperial/kitchen fraction approximations
-- `calc_date` — Date diffs, duration addition, and next UTC runs for 5-field cron schedules
-- `calc_id_hash` — Cryptographic UUIDs, random tokens, and SHA-1/256/384/512 digests
+Tokenized models slip on multi-step arithmetic, unit/temperature conversions, cron schedules, and cryptographic randomness. This plugin provides deterministic edge primitives.
+
+## MCP Tools & Examples
+
+- `calc_eval` — `{"expression":"(12.5 * 4) + sqrt(144)"}`
+- `calc_convert` — `{"value":180,"from":"c","to":"f"}`
+- `calc_scale` — `{"factor":1.5,"items":[{"name":"flour","amount":2,"unit":"cup"}]}`
+- `calc_date` — `{"mode":"cron","cron":"0 6 * * 1-5","count":3}`
+- `calc_id_hash` — `{"action":"token","length":32,"charset":"hex"}`
 
 ## Endpoints
 
